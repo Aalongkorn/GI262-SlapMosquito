@@ -9,9 +9,6 @@ using UnityEngine.UI;
 /// </summary>
 public class ShopMenu : MonoBehaviour
 {
-    [Tooltip("แสดงปุ่มทดสอบ (+XP, +เงิน, ล้างเซฟ) ปิดก่อนส่งงานจริง")]
-    public bool showDebugButtons = true;
-
     private GameObject openButton;
     private GameObject panel;
     private TMP_Text headerText;
@@ -112,7 +109,7 @@ public class ShopMenu : MonoBehaviour
         UIFactory.Place(upTitle.rectTransform, new Vector2(0f, 1f), new Vector2(0.6f, 1f), new Vector2(30f, -170f), new Vector2(-10f, -120f));
         upTitle.color = UIFactory.Gold;
         upgradeList = UIFactory.Rect("Upgrades", window.transform);
-        UIFactory.Place(upgradeList, new Vector2(0f, 0f), new Vector2(0.6f, 1f), new Vector2(30f, 100f), new Vector2(-10f, -180f));
+        UIFactory.Place(upgradeList, new Vector2(0f, 0f), new Vector2(0.6f, 1f), new Vector2(30f, 30f), new Vector2(-10f, -180f));
         UIFactory.VerticalList(upgradeList, 10f);
 
         foreach (UpgradeDefinition def in UpgradeCatalog.All)
@@ -123,7 +120,7 @@ public class ShopMenu : MonoBehaviour
         UIFactory.Place(toolTitle.rectTransform, new Vector2(0.6f, 1f), new Vector2(1f, 1f), new Vector2(20f, -170f), new Vector2(-30f, -120f));
         toolTitle.color = UIFactory.Gold;
         toolList = UIFactory.Rect("Tools", window.transform);
-        UIFactory.Place(toolList, new Vector2(0.6f, 0f), new Vector2(1f, 1f), new Vector2(20f, 100f), new Vector2(-30f, -180f));
+        UIFactory.Place(toolList, new Vector2(0.6f, 0f), new Vector2(1f, 1f), new Vector2(20f, 30f), new Vector2(-30f, -180f));
         UIFactory.VerticalList(toolList, 10f);
 
         foreach (ToolDefinition def in ToolCatalog.All)
@@ -134,8 +131,6 @@ public class ShopMenu : MonoBehaviour
             UIFactory.Place(text.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f, 4f), new Vector2(-16f, -4f));
             toolRows.Add(text);
         }
-
-        if (showDebugButtons) BuildDebugButtons(window.transform);
 
         panel.SetActive(false);
     }
@@ -153,36 +148,6 @@ public class ShopMenu : MonoBehaviour
         buy.onClick.AddListener(() => PlayerProgress.TryBuyUpgrade(def));
 
         return new UpgradeRow { def = def, info = info, buy = buy };
-    }
-
-    private void BuildDebugButtons(Transform parent)
-    {
-        RectTransform bar = UIFactory.Rect("Debug", parent);
-        UIFactory.Place(bar, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(30f, 20f), new Vector2(-30f, 80f));
-        var layout = bar.gameObject.AddComponent<HorizontalLayoutGroup>();
-        layout.spacing = 12f;
-        layout.childControlWidth = true;
-        layout.childControlHeight = true;
-        layout.childForceExpandWidth = false;
-        layout.childForceExpandHeight = true;
-
-        void Add(string label, UnityEngine.Events.UnityAction action)
-        {
-            Button b = UIFactory.MakeButton(label, bar, label, 22, new Color(0.25f, 0.25f, 0.35f));
-            var le = b.gameObject.AddComponent<LayoutElement>();
-            le.preferredWidth = 220f;
-            b.onClick.AddListener(action);
-        }
-
-        Add("DEBUG +20 XP", () => { PlayerProgress.AddXP(20); PlayerProgress.Save(); });
-        Add("DEBUG +50 money", () =>
-        {
-            PlayerProgress.Add(CurrencyType.Coin, 50);
-            PlayerProgress.Add(CurrencyType.Gem, 10);
-            PlayerProgress.Add(CurrencyType.BossToken, 2);
-            PlayerProgress.Save();
-        });
-        Add("DEBUG Reset save", PlayerProgress.ResetAll);
     }
 
     // ---------------- Refresh ----------------

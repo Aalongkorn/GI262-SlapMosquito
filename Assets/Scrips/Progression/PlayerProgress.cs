@@ -26,8 +26,11 @@ public static class PlayerProgress
     private static int totalXP;
     private static bool loaded;
 
-    /// <summary>XP สะสมที่ต้องมีเพื่อถึงแต่ละเลเวล (index 0 = LV1) ต้องเรียงจากน้อยไปมาก</summary>
-    public static readonly int[] LevelXP = { 0, 10, 25, 45, 70, 100, 140, 190, 250, 320 };
+    /// <summary>
+    /// XP สะสมที่ต้องมีเพื่อถึงแต่ละเลเวล (index 0 = LV1) ต้องเรียงจากน้อยไปมาก
+    /// ยิ่งตัวเลขมาก เลเวลยิ่งขึ้นยาก
+    /// </summary>
+    public static readonly int[] LevelXP = { 0, 100, 250, 500, 900, 1400, 2000, 2800, 3800, 5000 };
 
     public static int MaxLevel => LevelXP.Length;
 

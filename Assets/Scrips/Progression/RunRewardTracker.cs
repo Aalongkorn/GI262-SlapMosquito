@@ -22,6 +22,9 @@ public class RunRewardTracker : MonoBehaviour
 {
     public static RunRewardTracker Instance { get; private set; }
 
+    /// <summary>ค่าเริ่มต้นของ scorePerXP (ยิ่งมาก เลเวลยิ่งขึ้นยาก)</summary>
+    public const int DefaultScorePerXP = 1000;
+
     [Header("Rewards")]
     public int coinPerMosquito = 1;
     public int coinPerSpecial = 3;
@@ -29,8 +32,8 @@ public class RunRewardTracker : MonoBehaviour
     public int tokenPerBoss = 1;
 
     [Header("XP")]
-    [Tooltip("ทุก ๆ กี่คะแนน ได้ 1 XP")]
-    public int scorePerXP = 100;
+    [Tooltip("ทุก ๆ กี่คะแนน ได้ 1 XP (ยิ่งมาก เลเวลยิ่งขึ้นยาก)")]
+    public int scorePerXP = DefaultScorePerXP;
 
     public static event Action<RunResult> RunCompleted;
 
@@ -100,7 +103,7 @@ public class RunRewardTracker : MonoBehaviour
     /// <summary>เรียกจาก GameOverManager ตอนจบรอบ: แปลงคะแนนเป็น XP แล้วบันทึก</summary>
     public static RunResult CompleteRun(int score)
     {
-        int perXP = Instance != null ? Mathf.Max(1, Instance.scorePerXP) : 100;
+        int perXP = Instance != null ? Mathf.Max(1, Instance.scorePerXP) : DefaultScorePerXP;
 
         var result = new RunResult
         {
