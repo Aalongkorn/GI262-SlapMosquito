@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>ข้อมูลอุปกรณ์ 1 ชิ้น พร้อมเลเวลที่ต้องมีเพื่อปลดล็อก</summary>
+
 [Serializable]
 public class ToolDefinition
 {
@@ -25,10 +25,6 @@ public class ToolDefinition
     }
 }
 
-/// <summary>
-/// รายการอุปกรณ์ทั้งหมด (Unlock item with LV)
-/// เรียงตาม requiredLevel จากน้อยไปมาก
-/// </summary>
 public static class ToolCatalog
 {
     public static readonly List<ToolDefinition> All = new List<ToolDefinition>
@@ -55,7 +51,7 @@ public static class ToolCatalog
         return def == null || PlayerProgress.Level >= def.requiredLevel;
     }
 
-    /// <summary>อุปกรณ์ที่เพิ่งปลดล็อกเมื่อขึ้นจาก oldLevel เป็น newLevel</summary>
+
     public static List<ToolDefinition> UnlockedBetween(int oldLevel, int newLevel)
     {
         var result = new List<ToolDefinition>();

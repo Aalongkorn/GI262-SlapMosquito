@@ -2,12 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// ใส่ระบบ Progression ให้อัตโนมัติทุกครั้งที่โหลดฉาก ไม่ต้องลากอะไรใส่ Scene
-/// - MainMenu : ShopMenu
-/// - InGame   : RunRewardTracker + ToolEffects + ProgressHUD
-/// ถ้าวาง component เหล่านี้ไว้ใน Scene เองแล้ว จะไม่สร้างซ้ำ
-/// </summary>
 public static class ProgressionBootstrap
 {
     public const string MenuSceneName = "MainMenu";

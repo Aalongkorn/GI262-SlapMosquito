@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>ทำให้ยุงบินช้าลงชั่วคราว (ใช้กับ Bug Spray) หมดเวลาแล้วคืนความเร็วเดิม</summary>
+
 public class SlowEffect : MonoBehaviour
 {
     private Mosquito mosquito;

@@ -44,7 +44,7 @@ public class MosquitoSpawner : MonoBehaviour
     private Camera mainCamera;
     private int bossesDefeated;
 
-    /// <summary>จำนวนบอสที่ฆ่าไปแล้วในรอบนี้</summary>
+
     public int BossesDefeated => bossesDefeated;
 
     private float CurrentSpawnInterval =>
@@ -57,9 +57,7 @@ public class MosquitoSpawner : MonoBehaviour
             ? maxMosquitoes + bossesDefeated * extraMaxMosquitoesPerBoss
             : maxMosquitoes;
 
-    // ใช้ Awake/OnDestroy แทน OnEnable/OnDisable
-    // เพราะ BossSpawner ปิด spawner นี้ระหว่างสู้บอส (OnDisable จะถูกเรียก)
-    // ถ้าเลิกฟังตอนนั้น จะพลาดสัญญาณตอนบอสตาย
+
     private void Awake()
     {
         bossesDefeated = 0; // เริ่มรอบใหม่ = เริ่มนับใหม่
@@ -112,8 +110,7 @@ public class MosquitoSpawner : MonoBehaviour
         if (mosquitoPrefab == null)
             return;
 
-        // ระหว่างสู้บอส หยุดเสกยุงทั้งหมด
-        // รีเซ็ตเวลาไว้ด้วย เพื่อให้มีช่วงพักหลังบอสตายก่อนยุงเริ่มเกิดใหม่
+      
         if (BossSpawner.SpawningPaused)
         {
             spawnTimer = CurrentSpawnInterval;
@@ -213,10 +210,7 @@ public class MosquitoSpawner : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// ปรับค่าการเจาะกระจกของยุงตัวใหม่ตามจำนวนบอสที่ฆ่าไปแล้ว
-    /// ใช้ค่าจาก Prefab เป็นฐาน แล้วบวก/ลบตามจำนวนบอส
-    /// </summary>
+ 
     private void ApplyDifficulty(Mosquito mosquito)
     {
         if (!scaleWithBosses || bossesDefeated <= 0)

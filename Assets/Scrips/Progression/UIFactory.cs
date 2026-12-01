@@ -2,10 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// ตัวช่วยสร้าง UI ด้วยโค้ด (ShopMenu / ProgressHUD ใช้)
-/// ทำให้ไม่ต้องลาก UI เองใน Scene ตอนนี้ ภายหลังจะย้ายไปทำเป็น prefab ก็ได้
-/// </summary>
 public static class UIFactory
 {
     public static readonly Color PanelColor = new Color(0.07f, 0.07f, 0.1f, 0.95f);
@@ -37,7 +33,6 @@ public static class UIFactory
         return (RectTransform)go.transform;
     }
 
-    /// <summary>ตั้ง anchor (0..1) และระยะขอบ (pixel)</summary>
     public static void Place(RectTransform rt, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
     {
         rt.anchorMin = anchorMin;
@@ -129,7 +124,7 @@ public static class UIFactory
         }
     }
 
-    /// <summary>ข้อความเงินพร้อมสี เช่น "12 Coin"</summary>
+
     public static string CurrencyText(CurrencyType type, int amount)
     {
         string hex = ColorUtility.ToHtmlStringRGB(CurrencyColor(type));

@@ -3,10 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// <summary>
-/// การทำงานของอุปกรณ์ที่ปลดล็อกด้วยเลเวล (ปุ่ม 3, 4, 5)
-/// ไม้ตียุงกับเทปยังใช้ระบบเดิมใน Mosquito / BreakableGlass
-/// </summary>
 public class ToolEffects : MonoBehaviour
 {
     public static ToolEffects Instance { get; private set; }

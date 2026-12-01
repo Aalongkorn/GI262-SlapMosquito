@@ -5,13 +5,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
-/// HUD ระหว่างเล่น (ฉาก InGame) สร้าง UI เองด้วยโค้ด
-/// - เงิน 3 ประเภท + LV / XP (มุมขวาบน)
-/// - แถบอุปกรณ์ปุ่ม 3-5 แสดงล็อก / คูลดาวน์ (ขวากลาง)
-/// - ข้อความเด้ง (Toast)
-/// - สรุปผลตอน Game Over + ปุ่มกลับเมนู (ไปร้านค้า)
-/// </summary>
 public class ProgressHUD : MonoBehaviour
 {
     public static ProgressHUD Instance { get; private set; }
@@ -42,7 +35,7 @@ public class ProgressHUD : MonoBehaviour
     private static readonly Color SlotSelected = new Color(0.25f, 0.55f, 0.35f, 0.9f);
     private static readonly Color SlotLocked = new Color(0.15f, 0.15f, 0.15f, 0.6f);
 
-    /// <summary>แสดงข้อความสั้น ๆ กลางจอด้านบน เรียกได้จากทุกที่</summary>
+    
     public static void Toast(string message)
     {
         if (Instance == null)

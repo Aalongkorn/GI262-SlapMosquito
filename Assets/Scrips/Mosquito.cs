@@ -654,7 +654,7 @@ public class Mosquito : MonoBehaviour
 
     private void OnMouseDown()
     {
-        // สำคัญ: ถ้ามี BossMosquito อยู่ ห้ามใช้ระบบยุงธรรมดา
+        
         if (GetComponent<BossMosquito>() != null)
             return;
 
@@ -680,10 +680,6 @@ public class Mosquito : MonoBehaviour
         Kill();
     }
 
-    /// <summary>
-    /// ให้อุปกรณ์อื่นฆ่ายุงตัวนี้ (เช่น Electric Racket ใน ToolEffects)
-    /// คืนค่า true ถ้าฆ่าสำเร็จ
-    /// </summary>
     public bool KillByTool()
     {
         if (GetComponent<BossMosquito>() != null)

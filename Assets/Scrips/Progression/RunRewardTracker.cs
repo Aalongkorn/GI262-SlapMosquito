@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>ผลสรุปของการเล่น 1 รอบ</summary>
+
 public struct RunResult
 {
     public int score;
@@ -14,10 +14,7 @@ public struct RunResult
     public int bossTokens;
 }
 
-/// <summary>
-/// ให้เงินระหว่างเล่น และสรุป XP ตอน Game Over (อยู่ในฉาก InGame)
-/// ฟัง event ที่เกมมีอยู่แล้ว: Mosquito.OnMosquitoKilled, BossMosquito.AnyDefeated
-/// </summary>
+
 public class RunRewardTracker : MonoBehaviour
 {
     public static RunRewardTracker Instance { get; private set; }
@@ -100,7 +97,7 @@ public class RunRewardTracker : MonoBehaviour
         return earned.TryGetValue(type, out int value) ? value : 0;
     }
 
-    /// <summary>เรียกจาก GameOverManager ตอนจบรอบ: แปลงคะแนนเป็น XP แล้วบันทึก</summary>
+ 
     public static RunResult CompleteRun(int score)
     {
         int perXP = Instance != null ? Mathf.Max(1, Instance.scorePerXP) : DefaultScorePerXP;

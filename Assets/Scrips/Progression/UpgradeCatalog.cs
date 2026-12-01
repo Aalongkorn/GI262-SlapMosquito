@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>ข้อมูลอัปเกรด 1 รายการ</summary>
+
 [Serializable]
 public class UpgradeDefinition
 {
@@ -40,10 +40,6 @@ public class UpgradeDefinition
     public string FormatValue(int level) => string.Format(valueFormat, TotalValue(level));
 }
 
-/// <summary>
-/// รายการอัปเกรดทั้งหมดในเกม (Upgrade)
-/// อยากเพิ่ม/แก้ราคา แก้ที่ list นี้ที่เดียว
-/// </summary>
 public static class UpgradeCatalog
 {
     public const string GlassHP = "glass_hp";
@@ -74,10 +70,6 @@ public static class UpgradeCatalog
     }
 }
 
-/// <summary>
-/// ค่าหลังอัปเกรด สคริปต์เดิมเรียกใช้ตรงนี้
-/// เช่น BreakableGlass: maxHP = UpgradeStats.GlassMaxHP(maxHP);
-/// </summary>
 public static class UpgradeStats
 {
     private static float Bonus(string id)

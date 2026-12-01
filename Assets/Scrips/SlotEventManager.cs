@@ -238,7 +238,7 @@ public class SlotEventManager : MonoBehaviour
 
         if (isWin)
         {
-            // ชนะ: ทั้งสามช่องต้องเป็นรูปเดียวกัน
+            // ทั้งสามช่องต้องเป็นรูปเดียวกัน
             Sprite winningSymbol =
                 symbols[Random.Range(0, symbols.Length)];
 
@@ -248,7 +248,7 @@ public class SlotEventManager : MonoBehaviour
         }
         else
         {
-            // แพ้: สุ่มใหม่จนกว่าจะไม่ใช่สามรูปเดียวกัน
+            // สุ่มใหม่จนกว่าจะไม่ใช่สามรูปเดียวกัน
             do
             {
                 result1 = symbols[

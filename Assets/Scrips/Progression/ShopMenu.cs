@@ -3,10 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// ร้านค้าในเมนูหลัก (ฉาก MainMenu) สร้าง UI เองด้วยโค้ด
-/// ซ้าย: อัปเกรด (ใช้เงิน 3 ประเภท)   ขวา: อุปกรณ์ที่ปลดล็อกด้วยเลเวล
-/// </summary>
+
 public class ShopMenu : MonoBehaviour
 {
     private GameObject openButton;

@@ -56,21 +56,21 @@ public class EquipmentManager : MonoBehaviour
             return;
         }
 
-        // ปุ่ม 1 = ไม้ตียุง
+        //  ไม้ตียุง
         if (Input.GetKeyDown(KeyCode.Alpha1) ||
             Input.GetKeyDown(KeyCode.Keypad1))
         {
             SelectTool(ToolType.FlySwatter);
         }
 
-        // ปุ่ม 2 = เทปซ่อมกระจก
+        //  เทปซ่อมกระจก
         if (Input.GetKeyDown(KeyCode.Alpha2) ||
             Input.GetKeyDown(KeyCode.Keypad2))
         {
             SelectTool(ToolType.RepairTape);
         }
 
-        // ปุ่ม 3-5 = อุปกรณ์ที่ปลดล็อกด้วยเลเวล (ดู ToolCatalog)
+        // อุปกรณ์ที่ปลดล็อกด้วยเลเวล (ดู ToolCatalog)
         foreach (ToolDefinition def in ToolCatalog.All)
         {
             if (def.tool == ToolType.FlySwatter || def.tool == ToolType.RepairTape)

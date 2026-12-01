@@ -50,8 +50,7 @@ public class SlotLeverSlider : MonoBehaviour
 
         leverSlider.onValueChanged.AddListener(OnSliderChanged);
 
-        // สำคัญ: ตรวจสอบสถานะ Event ปัจจุบัน
-        // ไม่ปิด Slider ทิ้งโดยไม่ตรวจสอบ
+       
         SetLeverEnabled(slotManager.IsEventRunning);
     }
 
